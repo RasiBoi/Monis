@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "lesstaxi_clone/lesstaxi.com",
+  "cleanUrls": true,
+  "trailingSlash": false
+}

@@ -29,6 +29,17 @@ npm run reclone
 
 This clears and re-crawls the mirror, then runs `postprocess`.
 
+## Deploy on Vercel
+
+This repo includes `vercel.json` so Vercel serves **`lesstaxi_clone/lesstaxi.com`** (not the repo root).
+
+1. Import the GitHub repo in Vercel.
+2. **Framework preset:** Other (no framework).
+3. Leave build/install empty (or use defaults — `vercel.json` overrides).
+4. Deploy. Homepage should be `/` → `index.html`.
+
+If you still see **404 NOT_FOUND**, open **Project → Settings → General** and confirm **Output Directory** is `lesstaxi_clone/lesstaxi.com` (not `.`).
+
 ## Notes
 
 Booking, login, and live APIs do not work offline. Do not publish this copy as the official Less Taxi site.
