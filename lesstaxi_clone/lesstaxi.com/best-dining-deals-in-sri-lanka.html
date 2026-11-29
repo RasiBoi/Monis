@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Deals Colombo | Exclusive Dining Offers | Travel Sri Lanka</title>
+    <meta name="description" content="Discover Colombo's best restaurant deals. Book tables at Shanmugas, Mango Tree, Sri Vihar and more through Travel Sri Lanka. Exclusive offers for app users.">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="stylesheet" href="/best-dining-deals-in-sri-lanka/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.18.2/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@11.0.3/dist/framer-motion.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="/components/style.css" />
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "vt87ymxemw");
+    </script>
+<link rel="stylesheet" href="/custom/travel-sri-lanka.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-theme.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-refresh.css"/></head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <script>
+        // ------------------------------
+      // 1. Header & Footer Injector (unchanged)
+      // ------------------------------
+      async function loadComponent(elementId, filePath) {
+        try {
+          const response = await fetch(filePath)
+          if (!response.ok) throw new Error(`Could not load ${filePath}`)
+          const html = await response.text()
+          document.getElementById(elementId).innerHTML = html
+        } catch (error) {
+          console.error(error)
+        }
+      }
+
+      async function initializeComponents() {
+        await Promise.all([
+          loadComponent('header-placeholder', '/components/header.html'),
+          loadComponent('footer-placeholder', '/components/footer.html'),
+        ])
+        const script = document.createElement('script')
+        script.src = '/components/header-footer.js'
+        document.body.appendChild(script)
+      }
+      initializeComponents()
+    </script>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchBox = document.getElementById('searchBox');
+        const searchInput = document.getElementById('searchInput');
+        const searchGo = document.getElementById('searchGo');
+
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        searchBtn.addEventListener('click', () => { searchBox.classList.toggle('hidden'); searchInput.focus(); });
+        searchGo.addEventListener('click', () => {
+            let q = searchInput.value.trim().toLowerCase().replace(/\s+/g, '-');
+            if (q) window.location.href = '/travel-deals-in/' + q;
+        });
+
+        const texts = [
+            'Get 1000 Welcome Credits immediately after signup.',
+            'Claim a LKR 1500 Site-Wide Promo Code for your first purchase!',
+            'Last-Minute Offers - Grab unbeatable prices!',
+            'Family Packages - Fun-filled vacations at discounted rates!',
+            'New! Our deals are live and being updated now.',
+        ];
+        let index = 0;
+        const flipTextEl = document.getElementById('flipText');
+        function rotateBanner() {
+            flipTextEl.textContent = texts[index];
+            index = (index + 1) % texts.length;
+        }
+        rotateBanner();
+        setInterval(rotateBanner, 3500);
+
+        document.querySelectorAll('.loc-btn').forEach((btn) => {
+            btn.addEventListener('click', () => { window.location.href = btn.getAttribute('data-link'); });
+        });
+    </script>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        
+        // Safely grab the correct global variable for Framer Motion
+        const MotionLibrary = window.FramerMotion || window.Motion;
+        const { motion, AnimatePresence } = MotionLibrary;
+        
+        const fallbackImageUrl = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop";
+
+        const StarFill = ({ size = 13, filled }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24"
+                fill={filled ? "#F59E0B" : "none"} stroke={filled ? "#F59E0B" : "#DDD5C8"}
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+        );
+        
+        const Stars = ({ rating, size = 13 }) => (
+            <span className="flex items-center gap-[2px]">
+                {[1, 2, 3, 4, 5].map(i => <StarFill key={i} size={size} filled={i <= Math.floor(rating)} />)}
+            </span>
+        );
+
+        const restaurants = [
+            {
+                id: 1, city: 'Colombo', category: 'South Indian',
+                name: 'Avartana', location: 'Colombo 01 (ITC Ratnadipa)', 
+                mapUrl: 'https://maps.google.com/?q=Avartana+ITC+Ratnadipa+Colombo', phone: '+94117856500',
+                rating: 5.0, ratingCount: 598, 
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/e5/e7/24/main-dining-area.jpg', 
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/e5/e7/25/private-dining-rooms.jpg'
+                ],
+                tagline: "Asia's award-winning contemporary South Indian fine dining with Sri Lankan twists",
+                about: "Avartana is the acclaimed fine-dining restaurant at ITC Ratnadipa, a Luxury Collection Hotel in Colombo, specializing in progressive Southern Indian cuisine fused with local Sri Lankan flavors and ingredients.",
+                specialties: ['Clarified Rasam', 'Bitter Gourd Bruschetta', 'Shallot Lamb'],
+                priceRange: '₨ 8,000–15,000', openHours: '7:00 PM – 11:00 PM',
+                tags: ['South Indian', 'Fine Dining', 'Vegetarian Options'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 2, city: 'Colombo', category: 'South Indian',
+                name: 'Anjappar Chettinad', location: 'Colombo 06', 
+                mapUrl: 'https://maps.google.com/?q=Anjappar+Chettinad+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.5, ratingCount: 250, 
+                images: [
+                    'https://lh3.googleusercontent.com/p/AF1QipNv3tHptdksDxF4Chk4MxcxqdPtfHVa09LuGjkC=s680-w680-h510-rw',
+                    'https://lh3.googleusercontent.com/gps-cs-s/AHVAwerWv_ji73wFbXkjAg5G5M3Vov5ETe2XzUd-JQw8TEM5h0nbKRysI2-KPyMjbq_-nODlFkcmWmL1VZQFoS0ORSy_egIAUOO0LZ79tNUv0zmeUEoGs-ix5JwLImz-YoMxkADJZmIe=s680-w680-h510-rw'
+                ],
+                tagline: 'Authentic fiery Chettinad cuisine from Tamil Nadu',
+                about: "Anjappar Chettinad Authentic Indian Restaurant in Colombo is a vibrant outpost of the globally renowned chain. It specializes in bold, authentic Chettinad cuisine known for its fiery spices and rich flavors.",
+                specialties: ['Chicken 65', 'Chicken Biryani', 'Kottu Parotta', 'Crab Masala'],
+                priceRange: '₨ 800–2,000 / head', openHours: '11:00 AM – 11:00 PM',
+                tags: ['South Indian', 'Chettinad', 'Non-Veg Options'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 3, city: 'Colombo', category: 'South Indian',
+                name: 'Sri Suryas', location: 'Colombo (multiple branches)', 
+                mapUrl: 'https://maps.google.com/?q=Sri+Suryas+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.4, ratingCount: 74, 
+                images: [
+                    'https://tb-static.uber.com/prod/image-proc/processed_images/8c1e8c38347fc0bd5166acd364cf8d39/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/19/d7/aa/photo4jpg.jpg'
+                ],
+                tagline: 'Classic, affordable South Indian with great vegetarian selection',
+                about: "Sri Suryas is a beloved pure vegetarian Indian restaurant in Colombo. Specializing in authentic South Indian cuisine, it offers a casual, welcoming vibe with options for dine-in, takeaway, and delivery.",
+                specialties: ['Ghee Roast Dosa', 'Idli & Vada', 'Masala Chai', 'Meals'],
+                priceRange: '₨ 300–800 / head', openHours: '7:00 AM – 10:00 PM',
+                tags: ['South Indian', 'Pure Veg Options'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 4, city: 'Colombo', category: 'North Indian',
+                name: 'Navratna', location: 'Colombo 03 (Taj Samudra)', 
+                mapUrl: 'https://maps.google.com/?q=Navratna+Taj+Samudra+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.6, ratingCount: 350, 
+                images: [
+                    'https://lh3.googleusercontent.com/p/AF1QipNTWIEAWu0xePC3zrYPr5oqVWFgmRyAYR7ZOL8h=s680-w680-h510-rw',
+                    'https://lh3.googleusercontent.com/p/AF1QipPCtxHVegjyVw89uf38VaCQ9xmiFnppqnftqpoW=s680-w680-h510-rw'
+                ],
+                tagline: 'Luxurious Mughal-inspired North Indian fine dining',
+                about: "Navratna is an elegant North Indian fine-dining restaurant located at the Taj Samudra hotel in Colombo. It specializes in authentic Mughal-inspired cuisine, featuring rich, aromatic spices and tender marinated meats.",
+                specialties: ['Butter Chicken', 'Dal Makhani', 'Tandoori Items', 'Biryani'],
+                priceRange: '₨ 2,000–5,000 / head', openHours: '12:00 PM – 11:00 PM',
+                tags: ['North Indian', 'Fine Dining'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 5, city: 'Colombo', category: 'North Indian',
+                name: 'Agra', location: 'Colombo 07', 
+                mapUrl: 'https://maps.google.com/?q=Agra+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.4, ratingCount: 200, 
+                images: [
+                    'https://tb-static.uber.com/prod/image-proc/processed_images/0b9a0219b7a07f24116847ee6a662082/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+                    'https://tb-static.uber.com/prod/image-proc/processed_images/0b9a0219b7a07f24116847ee6a662082/fb86662148be855d931b37d6c1e5fcbe.jpeg'
+                ],
+                tagline: 'Authentic North Indian since 2007 — rich and satisfying',
+                about: "Agra is an authentic North Indian fine-dining restaurant in Colombo 7. Established for years as a go-to spot for Mughlai-inspired cuisine, it features a warm, vintage ambiance and live instrumental classical music.",
+                specialties: ['Paneer Butter Masala', 'Mutton Curries', 'Butter Naan', 'Tikka Masala'],
+                priceRange: '₨ 1,000–2,500 / head', openHours: '11:30 AM – 10:30 PM',
+                tags: ['North Indian', 'Authentic'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 6, city: 'Colombo', category: 'North Indian',
+                name: 'Indian Summer', location: 'Colombo (multiple outlets)', 
+                mapUrl: 'https://maps.google.com/?q=Indian+Summer+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.5, ratingCount: 180, 
+                images: [
+                    'https://lh3.googleusercontent.com/gps-cs-s/AHVAwer1vxadb-fZrqqvfDOwJJClXFTUeGsrCUbLXVuRvVeSXJUa0r5eM-y9gPOGsjbxMv7lNxsT8boFt_AJp8JmLXWaWa2xRDusxKskqHG3dSPh88y2g-qjHtUkzt3YNf86_OHRbl-t=s680-w680-h510-rw',
+                    'https://lh3.googleusercontent.com/gps-cs-s/AHVAweqnUZKBAR4x4sPzP9F_PO3osNGRX1yraE39TSpHG1ueFH6qRie87bokGwgl-8G88MqSQE0iCpd3o1vYSKUF2QCg47OI9KelTLgo_DnHcBKUXNpejNiMLHFEucwU-vrq7ToSKU12=s680-w680-h510-rw'
+                ],
+                tagline: 'Modern North Indian fine dining since 2014',
+                about: "Indian Summer is a premier North Indian fine-dining restaurant in Colombo. It offers a welcoming, elegant ambiance with picturesque windows, personalized service, and options for dine-in or delivery.",
+                specialties: ['Garlic Naan', 'Chicken Tikka Masala', 'Dal Makhani', 'Biryani'],
+                priceRange: '₨ 1,200–3,000 / head', openHours: '11:00 AM – 11:00 PM',
+                tags: ['North Indian', 'Family Friendly'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 7, city: 'Colombo', category: 'Vegetarian',
+                name: 'Shanmugas', location: 'Colombo 06', 
+                mapUrl: 'https://maps.google.com/?q=Shanmugas+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.5, ratingCount: 400, 
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/9f/4e/d0/shanmugas.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/bf/ec/f4/caption.jpg'
+                ],
+                tagline: "Colombo's oldest and most beloved vegetarian institution",
+                about: "Shanmugas is a beloved pure vegetarian Indian restaurant in Colombo, Sri Lanka, established in 1998. It offers a warm, welcoming ambiance perfect for families and groups.",
+                specialties: ['Masala Dosa', 'Idlis', 'Thalis', 'Chaats'],
+                priceRange: '₨ 400–1,000 / head', openHours: '7:00 AM – 10:00 PM',
+                tags: ['Vegetarian', 'South Indian', 'Pure Veg'],
+                menuUrl: 'https://dxk1acp76n912.cloudfront.net/images/Shanmugas+Colombo+Food+Menu.pdf', 
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 8, city: 'Colombo', category: 'Vegetarian',
+                name: 'Dwaraka Indian Vegetarian', location: 'Colombo', 
+                mapUrl: 'https://maps.google.com/?q=Dwaraka+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.3, ratingCount: 150, 
+                images: [
+                    'https://tb-static.uber.com/prod/image-proc/processed_images/6a39c38abde1cecad47cdee47d5aa0da/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+                    'https://www.restaurantsinsrilanka.com/wp-content/uploads/2023/06/Dwaraka-Indian-Vegetarian-Restaurant-1.webp'
+                ],
+                tagline: 'Dedicated traditional Indian vegetarian favorites',
+                about: "Dwaraka is a popular pure vegetarian Indian restaurant specializing in authentic North and South Indian cuisine. It offers a cozy, welcoming atmosphere ideal for families and vegetarians.",
+                specialties: ['Thalis', 'Paneer Dishes', 'Dosas', 'Indian Breads'],
+                priceRange: '₨ 300–800 / head', openHours: '8:00 AM – 10:00 PM',
+                tags: ['Vegetarian', 'Pure Veg'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 9, city: 'Colombo', category: 'Vegetarian',
+                name: 'Amirthaa Pure Vegetarian', location: 'Colombo (Galle Road)', 
+                mapUrl: 'https://maps.google.com/?q=Amirthaa+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.1, ratingCount: 100, 
+                images: [
+                    'https://tb-static.uber.com/prod/image-proc/processed_images/fa2003df89d207a0a893ed29de3a9a15/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+                    'https://image-worker.mindtrip.ai/image-resize/format=webp,w=720/https:/images.mindtrip.ai/restaurants/2a88/ce0f/35a0/6fbc/22c8/2ea6/0bf9/0162'
+                ],
+                tagline: 'Cheap, cheerful pure veg South Indian style',
+                about: "Amirthaa is a cherished pure vegetarian South Indian restaurant in Colombo. This budget-friendly gem serves authentic, homely Tamil-style vegetarian meals from early morning to late evening.",
+                specialties: ['South Indian Meals', 'Dosas', 'Idlis', 'Homemade Sweets'],
+                priceRange: '₨ 200–600 / head', openHours: '7:00 AM – 9:00 PM',
+                tags: ['Vegetarian', 'Pure Veg', 'Affordable'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 10, city: 'Colombo', category: 'Non-Veg',
+                name: 'Ministry of Crab', location: 'Colombo (Old Dutch Hospital)', 
+                mapUrl: 'https://maps.google.com/?q=Ministry+of+Crab+Colombo', phone: '+9411xxxxxxx',
+                rating: 4.3, ratingCount: 4691, 
+                images: [
+                    'https://lh3.googleusercontent.com/p/AF1QipOMNYr2iT9cZEr06dLyklsV5sn0Pc8IjHRylPKG=s680-w680-h510-rw',
+                    'https://lh3.googleusercontent.com/gps-cs-s/AHVAweocj5kwrjdL5QeX2dw2NXl1UrBWGLvkAQ8Dcjgh2Esg4xmw5_wFfCkucOIWOeZGUFjg9X8x4RopqhFIXFf58DB7mWPJA-1r3-460OxOHHY67ZWFvzaTw3XzurTth2Y0aqS6Utz8=s680-w680-h510-rw'
+                ],
+                tagline: "Sri Lanka's iconic mud crab destination — Asia's 50 Best",
+                about: "Ministry of Crab is Sri Lanka's most iconic seafood restaurant, housed in the historic Old Dutch Hospital. It celebrates the finest Sri Lankan mud crabs prepared with bold global flavors.",
+                specialties: ['Chilli Crab', 'Pepper Crab', 'Garlic Chilli Crab', 'Clams'],
+                priceRange: '₨ 5,000–12,000 / head', openHours: '12:00 PM – 11:00 PM',
+                tags: ['Non-Veg', 'Seafood', 'Iconic'],
+                whatsappPhone: '94756408087'
+            },
+
+            // South
+            {
+                id: 11, city: 'Unawatuna', category: 'Seafood',
+                name: 'Sky Breeze Unawatuna', location: 'Unawatuna, Southern Coast',
+                mapUrl: 'https://maps.google.com/?q=Sky+Breeze+Restaurant+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 4.9, ratingCount: 512,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/13/b1/53/egg-benedict.jpg?w=1100&h=600&s=1',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/8c/5b/95/caption.jpg'
+                ],
+                tagline: 'Rooftop beachfront dining with fresh seafood and stunning ocean views',
+                about: "Sky Breeze Ahangama is a beloved rooftop beachfront restaurant and bar on Sri Lanka's south coast. Specializing in fresh, locally sourced seafood and international cuisine, it's celebrated for its warm family-friendly vibe, prompt service, and sophisticated atmosphere that transforms a meal into a memorable experience.",
+                specialties: ['Seafood Platters', 'Chicken Curry', 'Deviled Pork', 'Veggie Bowls', 'Fresh Juices'],
+                priceRange: '₨ 1,500–4,000 / head', openHours: '12:00 PM – 10:00 PM',
+                tags: ['Seafood', 'Beachfront', 'Rooftop', 'Family Friendly'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 12, city: 'Unawatuna', category: 'Sri Lankan',
+                name: 'Moments Unawatuna', location: 'Unawatuna, Southern Coast',
+                mapUrl: 'https://maps.google.com/?q=Moments+Restaurant+Unawatuna', phone: '+94xxxxxxxxx',
+                rating: 4.7, ratingCount: 241,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/46/ce/90/caption.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/f1/d0/9a/people.jpg'
+                ],
+                tagline: 'Elegant canal-view dining with authentic Sri Lankan soul',
+                about: "Moments Unawatuna ranks among the top restaurants on Sri Lanka's southern coast for good reason. This family-run gem offers authentic Sri Lankan cuisine with international twists in a calm, elegant canal-view setting. Perfect for special occasions or a hearty, soulful family meal.",
+                specialties: ['Wok-Style Rice Chicken', 'Lasagna Chicken', 'Seafood Specialties', 'Traditional Tamil Dishes'],
+                priceRange: '₨ 1,000–3,000 / head', openHours: '11:00 AM – 10:00 PM',
+                tags: ['Sri Lankan', 'Canal View', 'Authentic', 'Family Dining'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 13, city: 'Ahangama', category: 'Seafood',
+                name: 'Coco Kitchen Ahangama', location: 'Ahangama, Southern Coast',
+                mapUrl: 'https://maps.google.com/?q=Coco+Kitchen+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 5.0, ratingCount: 189,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/36/67/ed/creamy-seafood-curry.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/36/67/ec/black-pork-curry.jpg'
+                ],
+                tagline: 'Homemade beachfront cooking with fresh local flavors',
+                about: "Coco Kitchen Ahangama is a beachfront restaurant celebrated for its fresh, hearty dishes crafted with homemade care. From Tom Yum with local seafood to vibrant veggie curries and handcrafted cocktails, everything is made to order using the finest local produce. A true hidden gem on the south coast.",
+                specialties: ['Tom Yum Seafood', 'Summer Salads', 'Prawn Dishes', 'Veggie Curries', 'Cocktails'],
+                priceRange: '₨ 1,200–3,500 / head', openHours: '12:00 PM – 10:00 PM',
+                tags: ['Seafood', 'Beachfront', 'Vegan Friendly', 'Homemade'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 14, city: 'Ahangama', category: 'Vegetarian',
+                name: 'Follow The White Rabbit', location: 'Ahangama, Southern Coast',
+                mapUrl: 'https://maps.google.com/?q=Follow+The+White+Rabbit+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 4.6, ratingCount: 171,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/82/d7/a5/sandwiches.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/82/d7/a8/rice-and-curry.jpg'
+                ],
+                tagline: 'Bohemian beachfront brunch with fusion creativity and ocean vibes',
+                about: "Follow The White Rabbit is Ahangama's most beloved bohemian café and bar, established in 2018. With a sustainability-first philosophy, it serves beautifully presented fusion plates — from roti tacos and lotus seed bowls to vegan cakes and tropical cocktails — all with dreamy ocean views.",
+                specialties: ['Smoothie Bowls', 'Roti Tacos', 'Lotus Seed Rice Bowl with Jackfruit', 'Vegan Cakes', 'Mango Daiquiri'],
+                priceRange: '₨ 800–2,500 / head', openHours: '7:00 AM – 11:00 PM',
+                tags: ['Vegetarian', 'Vegan', 'Fusion', 'Beachfront', 'Brunch'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 15, city: 'Ahangama', category: 'Vegetarian',
+                name: 'Citra', location: 'Ahangama (Welhengoda)',
+                mapUrl: 'https://maps.google.com/?q=Citra+Restaurant+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 4.8, ratingCount: 134,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/e6/ff/31/caption.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/7b/d9/c3/photo0jpg.jpg'
+                ],
+                tagline: 'Upscale seasonal fine dining where vegetables are the star',
+                about: "Citra is Ahangama's premier fine-dining destination, renowned for its seasonal menus that champion fresh vegetables, fruits, and high-quality local ingredients. Chef's specials like gnocchi, grilled pumpkin with raita and tahini, and house-made hummus make every visit a unique culinary experience.",
+                specialties: ['Gnocchi', 'Grilled Pumpkin with Raita & Tahini', 'Hummus', 'Avocado Toast', 'Pesto Pasta'],
+                priceRange: '₨ 2,000–5,000 / head', openHours: '12:00 PM – 10:00 PM',
+                tags: ['Vegetarian', 'Fine Dining', 'Vegan Friendly', 'Seasonal Menu'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 16, city: 'Ahangama', category: 'Vegetarian',
+                name: 'The Kip Café', location: 'Ahangama (Garden Setting)',
+                mapUrl: 'https://maps.google.com/?q=The+Kip+Cafe+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 4.7, ratingCount: 98,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/96/f1/07/caption.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/a5/b7/b4/design-your-favourite.jpg'
+                ],
+                tagline: 'Hidden jungle café with ethical, healthy small plates',
+                about: "The Kip Café is a beautiful secret tucked into Ahangama's lush garden landscape. Fully vegetarian and sustainability-focused, it offers a pick-and-tick tapas-style menu of nourishing brunch plates — think smoothie bowls, curry leaf bread, butter coffee, hummus, and fried eggplant — in a serene, intentionally designed jungle setting.",
+                specialties: ['Smoothie Bowls', 'Avocado Toast', 'Curry Leaf Bread', 'Butter Coffee', 'Hummus Plates'],
+                priceRange: '₨ 600–1,800 / head', openHours: '8:00 AM – 3:00 PM',
+                tags: ['Vegetarian', 'Vegan', 'Sustainable', 'Brunch', 'Garden'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 17, city: 'Ahangama', category: 'Seafood',
+                name: "Thileni's", location: 'Ahangama Beachfront',
+                mapUrl: "https://maps.google.com/?q=Thileni's+Restaurant+Ahangama", phone: '+94xxxxxxxxx',
+                rating: 4.8, ratingCount: 207,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/f1/4e/d1/caption.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/22/32/70/caption.jpg'
+                ],
+                tagline: 'Sunset seafood dining with fresh catch and postcard views',
+                about: "Thileni's is Ahangama's go-to beachfront restaurant for fresh seafood BBQ and classic Sri Lankan curries, best enjoyed at golden hour with the Indian Ocean as your backdrop. From prawn curry and mango sides to chicken burgers and grilled veggies, it's a friendly, flavorful feast for all.",
+                specialties: ['Seafood BBQ', 'Prawn Curry with Mango', 'Grilled Pumpkin with Raita', 'Chicken Burger', 'Rice & Curry'],
+                priceRange: '₨ 1,000–3,000 / head', openHours: '9:00 AM – 10:30 PM',
+                tags: ['Seafood', 'Beachfront', 'Sunset Views', 'Sri Lankan'],
+                whatsappPhone: '94756408087'
+            },
+            {
+                id: 18, city: 'Ahangama', category: 'Non-Veg',
+                name: 'Pickled Pelican', location: 'Ahangama Beachside',
+                mapUrl: 'https://maps.google.com/?q=Pickled+Pelican+Ahangama', phone: '+94xxxxxxxxx',
+                rating: 4.6, ratingCount: 315,
+                images: [
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/73/0a/ac/cheese-sandwich.jpg',
+                    'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/40/2d/6e/ed-burger-at-pickled.jpg'
+                ],
+                tagline: "The south's best burgers, superb cocktails, and beachside good vibes",
+                about: "Pickled Pelican is Ahangama's liveliest beachside bar and restaurant, famous for having the best burgers on the entire southern coast. With sticky chicken wings, fresh fish platters, generous cocktails, and a buzzing social atmosphere, it's the perfect spot to unwind after a day in the waves.",
+                specialties: ['Tuna Burger', 'Sticky Chicken Wings', 'Fresh Fish Platters', 'BBQ Mains', 'Cocktails'],
+                priceRange: '₨ 1,000–3,500 / head', openHours: '10:00 AM – 10:00 PM',
+                tags: ['Non-Veg', 'Burgers', 'Beachside', 'Bar', 'Seafood'],
+                whatsappPhone: '94756408087'
+            }
+        
+        ];
+
+        const FILTERS = [
+            { key: 'All', label: 'All Cuisines' },
+            { key: 'Vegetarian', label: 'Vegetarian' },
+            { key: 'South Indian', label: 'South Indian' },
+            { key: 'North Indian', label: 'North Indian' },
+            { key: 'Non-Veg', label: 'Non-Veg & Seafood' }
+        ];
+
+        // NEW: Smarter Gallery Component with duplicate removal and error fallback
+        const Gallery = ({ images, alt }) => {
+            const uniqueImages = [...new Set(images)];
+            const [idx, setIdx] = useState(0);
+
+            useEffect(() => {
+                if (uniqueImages.length <= 1) return;
+                const interval = setInterval(() => {
+                    setIdx(prev => (prev + 1) % uniqueImages.length);
+                }, 2500);
+                return () => clearInterval(interval);
+            }, [uniqueImages.length]);
+
+            return (
+                <div className="relative h-full w-full overflow-hidden bg-gray-900 rounded-t-[2rem] md:rounded-l-[2rem] md:rounded-tr-none">
+                    {uniqueImages.map((src, i) => (
+                        <img
+                            key={i} 
+                            src={src} 
+                            alt={alt}
+                            onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src = fallbackImageUrl;
+                            }}
+                            style={{
+                                position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                                objectFit: 'cover', opacity: i === idx ? 1 : 0, transition: 'opacity 0.8s ease-in-out', zIndex: 1
+                            }}
+                        />
+                    ))}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-[2]"></div>
+                </div>
+            );
+        };
+
+        const ScrollExpandMedia = ({ mediaSrc, bgImageSrc, title, date, scrollToExpand, children }) => {
+            const [scrollProgress, setScrollProgress] = useState(0);
+            const [showContent, setShowContent] = useState(false);
+            const [mediaFullyExpanded, setMediaFullyExpanded] = useState(false);
+            const [touchStartY, setTouchStartY] = useState(0);
+            const [isMobileState, setIsMobileState] = useState(false);
+
+            useEffect(() => {
+                const handleWheel = (e) => {
+                    if (mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5) {
+                        setMediaFullyExpanded(false); e.preventDefault();
+                    } else if (!mediaFullyExpanded) {
+                        e.preventDefault();
+                        const scrollDelta = e.deltaY * 0.0009;
+                        const newProgress = Math.min(Math.max(scrollProgress + scrollDelta, 0), 1);
+                        setScrollProgress(newProgress);
+                        if (newProgress >= 1) { setMediaFullyExpanded(true); setShowContent(true); } 
+                        else if (newProgress < 0.75) { setShowContent(false); }
+                    }
+                };
+
+                const handleTouchStart = (e) => setTouchStartY(e.touches[0].clientY);
+                const handleTouchMove = (e) => {
+                    if (!touchStartY) return;
+                    const touchY = e.touches[0].clientY;
+                    const deltaY = touchStartY - touchY;
+                    if (mediaFullyExpanded && deltaY < -20 && window.scrollY <= 5) {
+                        setMediaFullyExpanded(false); e.preventDefault();
+                    } else if (!mediaFullyExpanded) {
+                        e.preventDefault();
+                        const scrollDelta = deltaY * (deltaY < 0 ? 0.008 : 0.005);
+                        const newProgress = Math.min(Math.max(scrollProgress + scrollDelta, 0), 1);
+                        setScrollProgress(newProgress);
+                        if (newProgress >= 1) { setMediaFullyExpanded(true); setShowContent(true); }
+                        else if (newProgress < 0.75) { setShowContent(false); }
+                        setTouchStartY(touchY);
+                    }
+                };
+
+                const handleTouchEnd = () => setTouchStartY(0);
+                const handleScroll = () => { if (!mediaFullyExpanded) window.scrollTo(0, 0); };
+
+                window.addEventListener('wheel', handleWheel, { passive: false });
+                window.addEventListener('scroll', handleScroll);
+                window.addEventListener('touchstart', handleTouchStart, { passive: false });
+                window.addEventListener('touchmove', handleTouchMove, { passive: false });
+                window.addEventListener('touchend', handleTouchEnd);
+
+                return () => {
+                    window.removeEventListener('wheel', handleWheel);
+                    window.removeEventListener('scroll', handleScroll);
+                    window.removeEventListener('touchstart', handleTouchStart);
+                    window.removeEventListener('touchmove', handleTouchMove);
+                    window.removeEventListener('touchend', handleTouchEnd);
+                };
+            }, [scrollProgress, mediaFullyExpanded, touchStartY]);
+
+            useEffect(() => {
+                const checkIfMobile = () => setIsMobileState(window.innerWidth < 768);
+                checkIfMobile();
+                window.addEventListener('resize', checkIfMobile);
+                return () => window.removeEventListener('resize', checkIfMobile);
+            }, []);
+
+            const mediaWidth = 300 + scrollProgress * (isMobileState ? 650 : 1250);
+            const mediaHeight = 400 + scrollProgress * (isMobileState ? 200 : 400);
+            const textTranslateX = scrollProgress * (isMobileState ? 180 : 150);
+            const firstWord = title ? title.split(' ')[0] : '';
+            const restOfTitle = title ? title.split(' ').slice(1).join(' ') : '';
+
+            return (
+                <div className="pt-[160px] transition-colors duration-700 ease-in-out overflow-x-hidden w-full">
+                    <motion.div className="fixed inset-0 z-[-1] w-full h-full" initial={{ opacity: 0 }} animate={{ opacity: 1 - scrollProgress }} transition={{ duration: 0.1 }}>
+                        <img src={bgImageSrc} alt="Background" className="w-full h-full object-cover object-center" />
+                        <div className="absolute inset-0 bg-black/60 w-full h-full"></div>
+                    </motion.div>
+
+                    <section className="relative flex flex-col items-center justify-start min-h-[calc(100vh-160px)] w-full">
+                        <div className="relative w-full flex flex-col items-center">
+                            
+                            <div className="w-full flex flex-col items-center justify-center h-[calc(100vh-160px)] relative z-10">
+                                <div className="absolute z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-none rounded-2xl"
+                                    style={{ width: `${mediaWidth}px`, height: `${mediaHeight}px`, maxWidth: '95vw', maxHeight: '85vh', boxShadow: '0px 0px 50px rgba(0, 0, 0, 0.5)' }}>
+                                    <div className="relative w-full h-full">
+                                        <img src={mediaSrc} alt={title} className="w-full h-full object-cover rounded-xl" />
+                                        <motion.div className="absolute inset-0 bg-black/50 rounded-xl" initial={{ opacity: 0.7 }} animate={{ opacity: 0.7 - scrollProgress * 0.3 }} transition={{ duration: 0.2 }} />
+                                    </div>
+
+                                    <div className="flex flex-col items-center text-center relative z-10 mt-4 transition-none">
+                                        {date && <p className="text-2xl text-amber-400 font-serif" style={{ transform: `translateX(-${textTranslateX}vw)` }}>{date}</p>}
+                                        {scrollToExpand && <p className="text-white font-medium text-center uppercase tracking-widest mt-2 text-xs md:text-sm" style={{ transform: `translateX(${textTranslateX}vw)` }}>{scrollToExpand}</p>}
+                                    </div>
+                                </div>
+
+                                <div className={`flex items-center justify-center text-center gap-2 md:gap-4 w-full relative z-10 transition-none flex-col`}>
+                                    <motion.h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white transition-none uppercase tracking-wide" style={{ transform: `translateX(-${textTranslateX}vw)` }}>{firstWord}</motion.h2>
+                                    <motion.h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-center text-amber-500 transition-none uppercase tracking-wide" style={{ transform: `translateX(${textTranslateX}vw)` }}>{restOfTitle}</motion.h2>
+                                </div>
+                            </div>
+
+                            <motion.section className="flex flex-col w-full bg-[#FDFBF7] min-h-screen z-20 relative rounded-t-[40px] mt-12 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]"
+                                initial={{ opacity: 0 }} animate={{ opacity: showContent ? 1 : 0, pointerEvents: showContent ? 'auto' : 'none' }} transition={{ duration: 0.7 }}>
+                                {children}
+                            </motion.section>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        const DestinationCard = ({ r, onClick }) => {
+            const [isLiked, setIsLiked] = useState(false);
+            const sp = fn => e => { e.stopPropagation(); fn(e); };
+
+            return (
+                <div 
+                    className="relative grid h-[400px] w-full transform-gpu overflow-hidden rounded-2xl border-0 shadow-lg transition-all duration-300 ease-in-out group cursor-pointer"
+                    onClick={() => onClick(r)}
+                >
+                    {/* NEW: Fallback added to the main card thumbnail as well */}
+                    <img 
+                        src={r.images[0]} 
+                        alt={r.name} 
+                        onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = fallbackImageUrl;
+                        }}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                    <button onClick={sp(() => setIsLiked(!isLiked))} className="absolute top-4 right-4 z-20 rounded-full bg-white/20 p-3 backdrop-blur-md transition-all duration-200 hover:bg-white/30 hover:scale-110 active:scale-95">
+                        <svg className={`h-5 w-5 transition-colors ${isLiked ? 'fill-red-500 text-red-500' : 'text-white'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <div className="relative z-10 flex h-full flex-col justify-end p-6 text-white transition-transform duration-500 ease-in-out group-hover:-translate-y-2">
+                        <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2 drop-shadow-md">{r.category}</p>
+                        <h2 className="text-3xl font-bold leading-tight tracking-tight text-white mb-1 font-serif drop-shadow-md">{r.name}</h2>
+                        <p className="text-sm text-gray-300 flex items-center gap-1 drop-shadow-md">
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            {r.location.split('(')[0]}
+                        </p>
+                    </div>
+                </div>
+            );
+        };
+
+        const RestaurantModal = ({ r, onClose }) => {
+            const [date, setDate] = useState('2024-10-31');
+            const [time, setTime] = useState('19:00');
+            
+            useEffect(() => {
+                document.body.style.overflow = 'hidden';
+                return () => { document.body.style.overflow = 'auto'; };
+            }, []);
+
+            if (!r) return null;
+
+            return (
+                <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-6 md:p-8 pointer-events-none">
+                    <motion.div className="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-auto" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+                    
+                    <motion.div 
+                        className="w-[98%] max-w-5xl max-h-[90vh] bg-[#FDFBF7] rounded-3xl overflow-hidden pointer-events-auto shadow-2xl relative flex flex-col md:flex-row"
+                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                    >
+                        <button onClick={onClose} className="md:hidden absolute top-4 right-4 z-50 w-8 h-8 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/20">
+                            <i className="fa-solid fa-xmark text-sm"></i>
+                        </button>
+
+                        <div className="w-full md:w-[45%] lg:w-1/2 relative min-h-[200px] shrink-0">
+                            <div className="absolute inset-0">
+                                <Gallery images={r.images} alt={r.name} />
+                                <div className="absolute bottom-0 left-0 w-full p-6 lg:p-8 z-20">
+                                    <h2 className="text-3xl lg:text-4xl font-bold text-white font-serif drop-shadow-lg mb-2 leading-tight">{r.name}</h2>
+                                    <div className="flex items-center gap-2 text-white/90 drop-shadow-md mt-1">
+                                        <Stars rating={r.rating} size={15} />
+                                        <span className="font-bold ml-1">{r.rating.toFixed(1)}</span>
+                                        <span className="text-[10px] uppercase tracking-wider opacity-80">({r.ratingCount} Reviews)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="w-full md:w-[55%] lg:w-1/2 p-5 sm:p-6 lg:p-8 flex flex-col overflow-y-auto modal-scroll max-h-[90vh]">
+                            <div className="hidden md:flex justify-end mb-2 shrink-0">
+                                <button onClick={onClose} className="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center text-gray-600 transition-colors">
+                                    <i className="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+
+                            <p className="text-gray-500 text-sm font-medium mb-3 flex items-center gap-2 shrink-0">
+                                <svg className="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                {r.location}
+                            </p>
+
+                            <div className="flex flex-wrap gap-2 mb-5 shrink-0">
+                                <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">{r.category}</span>
+                                <span className="bg-gray-100 text-gray-600 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">{r.priceRange}</span>
+                            </div>
+
+                            <div className="mb-5 shrink-0">
+                                <h3 className="text-base font-bold text-gray-900 font-serif mb-2">About</h3>
+                                <p className="text-gray-600 text-[13px] leading-relaxed">{r.about}</p>
+                            </div>
+
+                            <div className="mb-6 shrink-0">
+                                <h3 className="text-base font-bold text-gray-900 font-serif mb-2">Signature Dishes</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {r.specialties.map(s => (
+                                        <span key={s} className="bg-white border border-gray-200 text-gray-700 text-[10px] font-bold px-3 py-1.5 rounded-full shadow-sm">{s}</span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] mt-auto relative overflow-hidden shrink-0">
+                                <div className="absolute top-0 left-0 w-1.5 h-full bg-amber-400"></div>
+                                <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-2 flex items-center gap-2">
+                                    <i className="fa-regular fa-calendar-check text-amber-500"></i> Reserve Your Table
+                                </h3>
+                                
+                                <div className="grid grid-cols-2 gap-3 mb-4 ml-2">
+                                    <input type="date" value={date} onChange={e => setDate(e.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition-all text-gray-700 font-medium" />
+                                    <input type="time" value={time} onChange={e => setTime(e.target.value)} className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white transition-all text-gray-700 font-medium" />
+                                </div>
+
+                                <div className="flex flex-col gap-2 ml-2">
+                                    <button onClick={() => { const msg = `Hello Travel Sri Lanka, I'd like to check availability at *${r.name}* for ${date} at ${time}.`; window.open(`https://wa.me/${r.whatsappPhone}?text=${encodeURIComponent(msg)}`, '_blank'); }} 
+                                        className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20b858] text-white py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                                        <i className="fa-brands fa-whatsapp text-lg"></i> Book via WhatsApp
+                                    </button>
+
+                                    <div className="grid grid-cols-3 gap-2">
+                                        <button onClick={() => window.open(r.menuUrl || '#', '_blank')} className="flex flex-col items-center justify-center py-2 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-xl text-gray-700 transition-colors group">
+                                            <svg className="w-5 h-5 mb-1 text-gray-400 group-hover:text-amber-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                            <span className="text-[9px] font-bold uppercase tracking-wider">Menu</span>
+                                        </button>
+                                        <button onClick={() => window.open(r.mapUrl, '_blank')} className="flex flex-col items-center justify-center py-2 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-xl text-gray-700 transition-colors group">
+                                            <svg className="w-5 h-5 mb-1 text-red-400 group-hover:text-red-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                            <span className="text-[9px] font-bold uppercase tracking-wider">Map</span>
+                                        </button>
+                                        <button onClick={() => { window.location.href = `tel:${r.phone}`; }} className="flex flex-col items-center justify-center py-2 bg-gray-50 hover:bg-gray-100 border border-gray-100 rounded-xl text-gray-700 transition-colors group">
+                                            <svg className="w-5 h-5 mb-1 text-blue-400 group-hover:text-blue-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                            <span className="text-[9px] font-bold uppercase tracking-wider">Call</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </motion.div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [selectedRestaurant, setSelectedRestaurant] = useState(null);
+            const [activeFilter, setActiveFilter] = useState('All');
+
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, []);
+
+            const filteredRestaurants = activeFilter === 'All' 
+                ? restaurants 
+                : restaurants.filter(r => r.category === activeFilter);
+
+            return (
+                <main>
+                    <ScrollExpandMedia
+                        mediaSrc="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop"
+                        bgImageSrc="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1920&auto=format&fit=crop"
+                        title="Exclusive Deals"
+                        date="Colombo's Finest"
+                        scrollToExpand="Scroll to unlock deals"
+                    >
+                        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full text-black">
+                            <div className="flex flex-col items-center justify-center gap-2 mb-12 text-center">
+                                <span className="text-amber-500 font-bold tracking-widest uppercase text-sm mb-2">Curated Selection</span>
+                                <h2 className="text-4xl sm:text-5xl font-serif font-black text-[#1A1108]">Top City Spots</h2>
+                            </div>
+
+                            <nav className="filter-strip" aria-label="Filter by cuisine">
+                                {FILTERS.map(f => (
+                                    <button
+                                        key={f.key}
+                                        className={`filter-btn ${activeFilter === f.key ? ' active' : ''}`}
+                                        onClick={() => setActiveFilter(f.key)}
+                                    >
+                                        {f.label}
+                                    </button>
+                                ))}
+                            </nav>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+                                {filteredRestaurants.length > 0 ? (
+                                    filteredRestaurants.map(r => (
+                                        <DestinationCard 
+                                            key={r.id} 
+                                            r={r} 
+                                            onClick={setSelectedRestaurant} 
+                                        />
+                                    ))
+                                ) : (
+                                    <div className="col-span-full text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
+                                        <p className="text-xl text-gray-500 font-bold">No restaurants found for this category yet.</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                        
+                        <div id="footer-placeholder"></div>
+                    </ScrollExpandMedia>
+
+                    <AnimatePresence>
+                        {selectedRestaurant && (
+                            <RestaurantModal r={selectedRestaurant} onClose={() => setSelectedRestaurant(null)} />
+                        )}
+                    </AnimatePresence>
+                </main>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+<script src="/custom/travel-sri-lanka.js" defer></script></body>
+</html>

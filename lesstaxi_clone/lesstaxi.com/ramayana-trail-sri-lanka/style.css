@@ -1,0 +1,1516 @@
+/* ================================================================
+   RAMAYANA TRAIL — MODERN PAGE STYLES
+   Shared header/footer styles are loaded from /components/style.css.
+   This file intentionally contains page-specific styles only.
+   ================================================================ */
+
+:root {
+  --rt-navy-950: #07182f;
+  --rt-navy-900: #0a2140;
+  --rt-navy-800: #0e315d;
+  --rt-blue: #012c60;
+  --rt-coral: #e6615b;
+  --rt-coral-dark: #cf514c;
+  --rt-gold: #dba54a;
+  --rt-gold-soft: #fff4dc;
+  --rt-ink: #162033;
+  --rt-muted: #657084;
+  --rt-line: #e6eaf0;
+  --rt-surface: #ffffff;
+  --rt-surface-soft: #f6f8fb;
+  --rt-success: #128c5e;
+  --rt-shadow-sm: 0 10px 30px rgba(7, 24, 47, 0.08);
+  --rt-shadow-md: 0 22px 60px rgba(7, 24, 47, 0.14);
+  --rt-radius-sm: 12px;
+  --rt-radius-md: 20px;
+  --rt-radius-lg: 30px;
+  --rt-container: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.ramayana-page {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--rt-surface-soft);
+  color: var(--rt-ink);
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.ramayana-page img {
+  max-width: 100%;
+}
+
+body.ramayana-page button,
+body.ramayana-page input,
+body.ramayana-page select {
+  font: inherit;
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+
+.header-under-image {
+  position: relative;
+  isolation: isolate;
+  min-height: 720px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding: 55px max(24px, calc((100vw - var(--rt-container)) / 2)) 80px;
+  background: var(--rt-navy-950);
+}
+
+.header-under-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 24, 47, 0.94) 0%, rgba(7, 24, 47, 0.73) 43%, rgba(7, 24, 47, 0.3) 72%, rgba(7, 24, 47, 0.5) 100%),
+    linear-gradient(0deg, rgba(7, 24, 47, 0.72) 0%, transparent 42%);
+}
+
+.header-under-image::after {
+  content: '';
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: -260px;
+  bottom: -310px;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(230, 97, 91, 0.36);
+  filter: blur(8px);
+}
+
+.header-under-image > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.02);
+}
+
+.centered-title {
+  position: relative;
+  z-index: 2;
+  width: min(660px, 58vw);
+  color: #fff;
+  animation: rt-rise 0.8s ease-out both;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #ffe3a8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 38px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--rt-coral);
+}
+
+.centered-title h1 {
+  margin: 0;
+  max-width: 640px;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 6.2vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.93;
+  text-wrap: balance;
+}
+
+.centered-title h1 span {
+  display: block;
+  margin-top: 12px;
+  color: #ffd88a;
+  font-size: 0.57em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.hero-description {
+  max-width: 610px;
+  margin: 25px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.ramayana-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: var(--rt-coral);
+  box-shadow: 0 18px 38px rgba(230, 97, 91, 0.28);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ramayana-whatsapp-btn i {
+  font-size: 1.25rem;
+}
+
+.ramayana-whatsapp-btn:hover {
+  transform: translateY(-3px);
+  background: var(--rt-coral-dark);
+  box-shadow: 0 22px 44px rgba(230, 97, 91, 0.36);
+}
+
+.centered-title .promo-note-inline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.35;
+  backdrop-filter: blur(12px);
+}
+
+.trail-info {
+  position: absolute;
+  right: max(24px, calc((100vw - var(--rt-container)) / 2));
+  bottom: 72px;
+  z-index: 3;
+  width: min(350px, 31vw);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--rt-radius-md);
+  background: rgba(8, 28, 53, 0.78);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  backdrop-filter: blur(18px);
+  animation: rt-rise 0.9s 0.12s ease-out both;
+}
+
+.trail-info h2 {
+  position: relative;
+  margin: 0;
+  padding: 18px 48px 16px 20px;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.trail-info h2::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: #ffd88a;
+  font-size: 1rem;
+}
+
+.dropdown-container {
+  max-height: 260px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px;
+}
+
+.dropdown-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-container::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dropdown-option {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.dropdown-option:hover {
+  transform: translateX(3px);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ================================================================
+   TOUR OPTIONS
+   ================================================================ */
+
+.excursions-section {
+  position: relative;
+  z-index: 4;
+  max-width: var(--rt-container);
+  margin: -35px auto 0;
+  padding: 34px clamp(18px, 3vw, 34px) 42px;
+  border: 1px solid rgba(10, 33, 64, 0.07);
+  border-radius: var(--rt-radius-lg);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: var(--rt-shadow-md);
+  text-align: left;
+}
+
+.excursions-section h2 {
+  margin: 0 0 24px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.025em;
+}
+
+.excursions-section h2::before {
+  content: 'Choose your journey';
+  display: block;
+  margin-bottom: 8px;
+  color: var(--rt-coral);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.excursions-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.excursion-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--rt-navy-900);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(7, 24, 47, 0.11);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.excursion-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(7, 24, 47, 0.94) 0%, rgba(7, 24, 47, 0.16) 72%);
+}
+
+.excursion-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.excursion-card h3 {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.excursion-card h3::after {
+  content: 'Explore →';
+  display: block;
+  margin-top: 8px;
+  color: #ffd88a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.excursion-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(7, 24, 47, 0.2);
+}
+
+.excursion-card:hover img {
+  transform: scale(1.08);
+}
+
+/* ================================================================
+   INTRODUCTION
+   ================================================================ */
+
+.ramayana-full-bg {
+  padding: clamp(70px, 8vw, 112px) 20px;
+  background:
+    radial-gradient(circle at 9% 8%, rgba(230, 97, 91, 0.09), transparent 28%),
+    var(--rt-surface-soft);
+}
+
+.ramayana-description-section {
+  position: relative;
+  max-width: var(--rt-container);
+  margin: 0 auto;
+  overflow: hidden;
+  padding: clamp(38px, 6vw, 72px) clamp(28px, 6vw, 72px);
+  border: 1px solid var(--rt-line);
+  border-radius: var(--rt-radius-lg);
+  background:
+    linear-gradient(90deg, #fff 0%, #fff 57%, rgba(255, 255, 255, 0.6) 72%, rgba(255, 255, 255, 0.14) 100%),
+    url('https://dxk1acp76n912.cloudfront.net/images/tours/ramayana.png') center right / 48% 100% no-repeat;
+  box-shadow: var(--rt-shadow-sm);
+}
+
+.ramayana-description-section::before {
+  content: 'The story behind the trail';
+  display: block;
+  margin-bottom: 14px;
+  color: var(--rt-coral);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.ramayana-description-section h2 {
+  max-width: 720px;
+  margin: 0 0 24px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.45rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.ramayana-description-section p {
+  position: relative;
+  max-width: 720px;
+  margin: 0 0 16px;
+  color: var(--rt-muted);
+  font-size: 1rem;
+  line-height: 1.82;
+}
+
+.ramayana-description-section p strong {
+  color: var(--rt-ink);
+  font-weight: 650;
+}
+
+/* ================================================================
+   INQUIRY FORM — LOGIC/IDS PRESERVED
+   ================================================================ */
+
+.inquiry-section {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto clamp(78px, 9vw, 118px);
+  padding: clamp(32px, 5vw, 54px);
+  border: 1px solid rgba(10, 33, 64, 0.08);
+  border-radius: var(--rt-radius-lg);
+  background: #fff;
+  box-shadow: var(--rt-shadow-md);
+}
+
+.inquiry-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  border-radius: var(--rt-radius-lg) var(--rt-radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--rt-coral), var(--rt-gold));
+}
+
+.inquiry-section::after {
+  content: 'Tell us your date and preferred trail. Our team will confirm availability and help with the next steps.';
+  display: block;
+  max-width: 640px;
+  margin: 12px auto 0;
+  color: var(--rt-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.inquiry-section > h2 {
+  margin: 0 0 34px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.inquiry-section > h2::before {
+  content: 'Plan your sacred journey';
+  display: block;
+  margin-bottom: 8px;
+  color: var(--rt-coral);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.inquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.inquiry-form .form-group {
+  min-width: 0;
+  margin: 0;
+}
+
+.inquiry-form .promo-group-inline,
+.inquiry-form .start-date-group,
+.inquiry-form .form-group:last-of-type {
+  grid-column: 1 / -1;
+}
+
+.inquiry-form label,
+.dropdown-label {
+  display: block;
+  margin: 0 0 9px;
+  color: var(--rt-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.vehicle-select {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid #d8dee8;
+  border-radius: 13px;
+  outline: none;
+  background: #fff;
+  color: var(--rt-ink);
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.vehicle-select:focus {
+  border-color: rgba(1, 44, 96, 0.65);
+  box-shadow: 0 0 0 4px rgba(1, 44, 96, 0.09);
+  background: #fff;
+}
+
+.promo-group-inline .promo-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.promo-inline input {
+  flex: 1;
+  min-width: 0;
+  color: var(--rt-success);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+
+.inquiry-form .promo-note-inline {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(18, 140, 94, 0.14);
+  border-radius: 999px;
+  background: rgba(18, 140, 94, 0.08);
+  color: var(--rt-success);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.start-date-group .start-date-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.68fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.start-date-note {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid rgba(219, 165, 74, 0.22);
+  border-radius: 13px;
+  background: var(--rt-gold-soft);
+  color: #775b28;
+  font-size: 0.8rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.start-date-inline input[type='date'] {
+  width: 100%;
+}
+
+.trail-select-dropdown-wrapper {
+  position: relative;
+}
+
+.vehicle-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.trail-select-dropdown-wrapper .arrow {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 2px solid var(--rt-navy-800);
+  border-bottom: 2px solid var(--rt-navy-800);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.inquiry-form .iti {
+  width: 100%;
+}
+
+#whatsapp-number {
+  width: 100%;
+  padding-left: 100px;
+}
+
+.iti__selected-flag {
+  height: 50px !important;
+  padding-left: 12px;
+  border-radius: 12px 0 0 12px;
+}
+
+.iti__country-list {
+  z-index: 1000;
+  border: 1px solid var(--rt-line);
+  border-radius: 14px;
+  box-shadow: var(--rt-shadow-md);
+}
+
+.error-msg {
+  margin-top: 7px !important;
+  color: #d14343 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+}
+
+#check-availability-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 430px);
+  min-height: 55px;
+  margin: 4px auto 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rt-blue);
+  box-shadow: 0 17px 34px rgba(1, 44, 96, 0.22);
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+#check-availability-btn::after {
+  content: '→';
+  margin-left: 10px;
+  font-size: 1.2rem;
+}
+
+#check-availability-btn:hover {
+  transform: translateY(-2px);
+  background: var(--rt-navy-800);
+  box-shadow: 0 21px 40px rgba(1, 44, 96, 0.3);
+}
+
+.swal-confirm-btn,
+.swal-cancel-btn {
+  font-weight: 750 !important;
+  border-radius: 999px !important;
+}
+
+/* ================================================================
+   LOCATION INDEX
+   ================================================================ */
+
+.ramayana-trail-section {
+  position: relative;
+  padding: clamp(76px, 8vw, 112px) 20px;
+  background:
+    linear-gradient(rgba(7, 24, 47, 0.91), rgba(7, 24, 47, 0.95)),
+    url('https://dxk1acp76n912.cloudfront.net/images/ravana-trail/ramayana-loca.png') center / cover no-repeat;
+  color: #fff;
+}
+
+.ramayana-trail-section .overlay {
+  max-width: var(--rt-container);
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+}
+
+.ramayana-trail-section .section-title {
+  margin: 0 0 35px;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.ramayana-trail-section .section-title::before {
+  content: 'Twenty meaningful stops';
+  display: block;
+  margin-bottom: 10px;
+  color: #ffd88a;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.location-links ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.location-links li {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.78rem;
+  font-weight: 620;
+  line-height: 1.35;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.location-links li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--rt-coral);
+  box-shadow: 0 0 0 5px rgba(230, 97, 91, 0.12);
+}
+
+.location-links li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 216, 138, 0.36);
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+
+/* ================================================================
+   LOCATION CAROUSEL
+   ================================================================ */
+
+.location-cards {
+  position: relative;
+  padding: clamp(62px, 7vw, 96px) 20px;
+  background: #fff;
+}
+
+.carousel-wrapper {
+  position: relative;
+  max-width: var(--rt-container);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--rt-radius-lg);
+  box-shadow: var(--rt-shadow-md);
+}
+
+.card-carousel {
+  display: flex;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.location-card {
+  position: relative;
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--rt-surface-soft);
+}
+
+.location-card > img {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+}
+
+.card-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(38px, 6vw, 74px);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230, 97, 91, 0.09), transparent 32%),
+    #fff;
+}
+
+.card-info::before {
+  content: 'Sacred location';
+  margin-bottom: 14px;
+  color: var(--rt-coral);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card-info h3 {
+  margin: 0 0 20px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+
+.card-info p {
+  margin: 0;
+  color: var(--rt-muted);
+  font-size: 0.96rem;
+  line-height: 1.78;
+}
+
+.location-cards .arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(7, 24, 47, 0.72) !important;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.location-cards .arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: var(--rt-coral) !important;
+}
+
+.location-cards .left-arrow {
+  left: 16px;
+}
+
+.location-cards .right-arrow {
+  right: 16px;
+}
+
+/* ================================================================
+   CUSTOM TOUR
+   ================================================================ */
+
+.ramayana-customization-simple {
+  padding: clamp(76px, 8vw, 112px) 20px;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(230, 97, 91, 0.21), transparent 26%),
+    var(--rt-navy-950);
+  color: #fff;
+  text-align: center;
+}
+
+.ramayana-customization-simple .container {
+  max-width: var(--rt-container);
+  margin: 0 auto;
+}
+
+.ramayana-customization-simple h2 {
+  max-width: 900px;
+  margin: 0 auto 22px;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ramayana-customization-simple h2::before {
+  content: 'Made around you';
+  display: block;
+  margin-bottom: 10px;
+  color: #ffd88a;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.ramayana-customization-simple h2 span {
+  color: #ffd88a;
+}
+
+.ramayana-customization-simple .intro {
+  max-width: 900px;
+  margin: 0 auto 42px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.custom-options-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+  list-style: none;
+}
+
+.custom-options-list li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  min-height: 92px;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.custom-options-list i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 10px;
+  background: rgba(230, 97, 91, 0.14);
+  color: #ff9893;
+  font-size: 0.95rem;
+}
+
+.custom-options-list strong {
+  display: inline;
+  margin-right: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.cta-button {
+  margin-top: 38px;
+}
+
+.cta-button a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 25px;
+  border-radius: 999px;
+  background: var(--rt-coral);
+  box-shadow: 0 18px 36px rgba(230, 97, 91, 0.23);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.cta-button a:hover {
+  transform: translateY(-3px);
+  background: var(--rt-coral-dark);
+}
+
+/* ================================================================
+   WHY BOOK
+   ================================================================ */
+
+.why-book-tour {
+  padding: clamp(72px, 8vw, 108px) 20px;
+  background: var(--rt-surface-soft);
+  text-align: center;
+}
+
+.why-book-tour > h2 {
+  margin: 0 0 38px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.why-book-tour > h2::before {
+  content: 'Travel with confidence';
+  display: block;
+  margin-bottom: 8px;
+  color: var(--rt-coral);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: var(--rt-container);
+  margin: 0 auto;
+}
+
+.feature-card {
+  padding: 30px 23px;
+  border: 1px solid var(--rt-line);
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(7, 24, 47, 0.055);
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(230, 97, 91, 0.22);
+  box-shadow: var(--rt-shadow-sm);
+}
+
+.feature-card i {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: rgba(230, 97, 91, 0.1);
+  color: var(--rt-coral);
+  font-size: 1.15rem;
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+  color: var(--rt-navy-900);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--rt-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+/* ================================================================
+   OPTIONAL LEGACY POPUP SUPPORT
+   ================================================================ */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 24, 47, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.popup-content {
+  width: min(100%, 720px);
+  overflow: hidden;
+  padding: 16px;
+  border-radius: var(--rt-radius-md);
+  background: #fff;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.3);
+}
+
+.popup-inner {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.popup-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.popup-text {
+  padding: 20px 14px 20px 0;
+  color: var(--rt-muted);
+  text-align: center;
+}
+
+.popup-text h2 {
+  margin: 0 0 12px;
+  color: var(--rt-navy-900);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+}
+
+.time-number {
+  min-width: 56px;
+  padding: 9px;
+  border: 1px solid var(--rt-line);
+  border-radius: 10px;
+  background: var(--rt-surface-soft);
+  color: var(--rt-navy-900);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.time-label {
+  margin-top: 5px;
+  color: var(--rt-muted);
+  font-size: 0.72rem;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--rt-blue);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.saffron { color: #ff9933; font-weight: 800; }
+.white-highlight { color: #fff; font-weight: 800; text-shadow: 0 0 2px #000; }
+.green { color: #138808; font-weight: 800; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 1100px) {
+  .centered-title {
+    width: min(620px, 61vw);
+  }
+
+  .trail-info {
+    width: min(320px, 31vw);
+  }
+
+  .excursions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .excursion-card:nth-child(4),
+  .excursion-card:nth-child(5) {
+    min-height: 190px;
+  }
+
+  .location-links ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .header-under-image {
+    min-height: 780px;
+    align-items: start;
+    padding-top: 90px;
+    padding-bottom: 250px;
+  }
+
+  .header-under-image::before {
+    background:
+      linear-gradient(180deg, rgba(7, 24, 47, 0.87) 0%, rgba(7, 24, 47, 0.67) 55%, rgba(7, 24, 47, 0.94) 100%);
+  }
+
+  .centered-title {
+    width: min(680px, 100%);
+  }
+
+  .trail-info {
+    right: 24px;
+    bottom: 52px;
+    left: 24px;
+    width: auto;
+  }
+
+  .excursions-section {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .ramayana-description-section {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+      url('https://dxk1acp76n912.cloudfront.net/images/tours/ramayana.png') center / cover no-repeat;
+  }
+
+  .location-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .location-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .location-card > img {
+    height: 330px;
+    min-height: 0;
+  }
+
+  .card-info {
+    min-height: 360px;
+  }
+
+  .custom-options-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-under-image {
+    min-height: 760px;
+    padding: 72px 20px 265px;
+  }
+
+  .centered-title h1 {
+    font-size: clamp(2.65rem, 14vw, 4.3rem);
+  }
+
+  .hero-description {
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ramayana-whatsapp-btn,
+  .centered-title .promo-note-inline {
+    width: 100%;
+  }
+
+  .centered-title .promo-note-inline {
+    justify-content: center;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .trail-info {
+    right: 20px;
+    bottom: 35px;
+    left: 20px;
+  }
+
+  .excursions-section {
+    margin-top: -18px;
+    padding: 28px 18px 30px;
+  }
+
+  .excursions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .excursion-card {
+    min-height: 180px;
+  }
+
+  .excursion-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .inquiry-section {
+    margin-right: 15px;
+    margin-left: 15px;
+    padding: 32px 20px;
+  }
+
+  .inquiry-form {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .inquiry-form .promo-group-inline,
+  .inquiry-form .start-date-group,
+  .inquiry-form .form-group:last-of-type {
+    grid-column: auto;
+  }
+
+  .promo-group-inline .promo-inline,
+  .start-date-group .start-date-inline {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inquiry-form .promo-note-inline {
+    align-self: flex-start;
+  }
+
+  .location-links ul {
+    grid-template-columns: 1fr;
+  }
+
+  .location-links li {
+    min-height: 48px;
+  }
+
+  .location-cards {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .carousel-wrapper {
+    border-radius: 22px;
+  }
+
+  .location-card > img {
+    height: 245px;
+  }
+
+  .card-info {
+    min-height: 390px;
+    padding: 34px 24px 62px;
+  }
+
+  .location-cards .arrow {
+    top: auto;
+    bottom: 15px;
+    transform: none;
+  }
+
+  .location-cards .arrow:hover {
+    transform: scale(1.06);
+  }
+
+  .location-cards .left-arrow {
+    left: calc(50% - 56px);
+  }
+
+  .location-cards .right-arrow {
+    right: calc(50% - 56px);
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-image img {
+    height: 210px;
+    min-height: 0;
+  }
+
+  .popup-text {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 430px) {
+  .header-under-image {
+    min-height: 795px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .trail-info h2 {
+    font-size: 0.86rem;
+  }
+
+  .dropdown-option {
+    font-size: 0.78rem;
+  }
+
+  .excursions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .excursion-card,
+  .excursion-card:nth-child(4),
+  .excursion-card:nth-child(5) {
+    min-height: 165px;
+  }
+
+  .excursion-card:last-child {
+    grid-column: auto;
+  }
+
+  .ramayana-description-section {
+    padding: 32px 22px;
+  }
+
+  .promo-group-inline .promo-inline {
+    display: flex;
+  }
+
+  .inquiry-form .promo-note-inline {
+    width: 100%;
+  }
+
+  .card-info {
+    min-height: 430px;
+  }
+
+  .custom-options-list li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirissa Tuk Tuk Tours | Discover Mirissa, Sri Lanka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Existing component styles -->
+  <link rel="stylesheet" href="/components/style.css">
+  <!-- Page styles -->
+  <link rel="stylesheet" href="/tuk-packages/mirissa/style.css">
+<link rel="stylesheet" href="/custom/travel-sri-lanka.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-theme.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-refresh.css"/></head>
+<body>
+
+  <!-- Header Component -->
+  <div id="header-placeholder"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Mirissa, Sri Lanka &nbsp;&bull;&nbsp; Tuk Tuk Tours</div>
+      <h1 class="hero-title">Discover<br><span>Mirissa</span></h1>
+      <p class="hero-sub">Blue whales at sunrise, clifftop panoramas, secret coves, and sacred temples &mdash; the south coast's most magical town, explored by tuk tuk.</p>
+      <div class="hero-ctas">
+        <a href="#packages" class="btn-primary">View All Packages</a>
+        <a href="#pricing" class="btn-outline">Pricing Guide</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label">Tour Packages</div></div>
+        <div class="stat"><div class="stat-num">3&ndash;8</div><div class="stat-label">Hour Options</div></div>
+        <div class="stat"><div class="stat-num">Tuk</div><div class="stat-label">Tuk Vehicle</div></div>
+        <div class="stat"><div class="stat-num">LKR</div><div class="stat-label">Local Rates</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-dot"></div>scroll</div>
+  </header>
+
+  <!-- VEHICLE STRIP -->
+  <div class="vehicle-strip">
+    <span>Vehicle: <strong>Tuk Tuk (3-Wheeler)</strong></span>
+    <div class="v-dot"></div>
+    <span>Pickup: <strong>Hotel / Villa / Station</strong></span>
+    <!-- <div class="v-dot"></div>
+    <span>Rate: <strong>2,000 LKR / Hour</strong></span> -->
+    <div class="v-dot"></div>
+    <span>Overtime: <strong>1,800 LKR / Hr</strong></span>
+  </div>
+
+  <!-- PACKAGES -->
+  <section class="section" id="packages">
+    <div class="section-inner">
+      <span class="section-label">Our Packages</span>
+      <h2 class="section-title">Choose Your Mirissa Experience</h2>
+      <p class="section-desc">From Coconut Tree Hill at golden hour to blue whales in the open ocean &mdash; every route is crafted around Mirissa's finest.</p>
+      <br><br>
+      <div class="tabs-wrap">
+        <div class="tabs" id="pkgTabs">
+          <button class="tab active" data-group="all">All Packages</button>
+          <button class="tab" data-group="3hr">3-Hour</button>
+          <button class="tab" data-group="5hr">5-Hour</button>
+          <button class="tab" data-group="8hr">8-Hour</button>
+        </div>
+      </div>
+      <div class="notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>All packages include pickup from your preferred hotel, villa, or station. Extra mileage above the included km and overtime are charged separately. Tap any stop name to reveal visit tips and ticket details.</span>
+      </div>
+
+      <div class="pkg-grid" id="pkgGrid">
+
+        <div class="pkg-card" data-group="3hr">
+          <div class="pkg-img-frame" title="Mirissa Bay Highlights 3-Hour Tour — Coconut Tree Hill and Parrot Rock">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Parrot-Rock.jpg" alt="Coconut Tree Hill and Parrot Rock" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">3 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>8,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Mirissa Bay Highlights</div>
+            <div class="pkg-tagline">The two most iconic viewpoints on the south coast</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 Hours</span>
+              <span class="meta-pill">7 km included</span>
+              <span class="meta-pill">2 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Coconut Tree Hill</div>
+                  <div class="stop-time">15 – 30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">The most photographed spot in Mirissa &mdash; an iconic red-cliff promontory with leaning coconut palms. A stunning backdrop for family and solo photos.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Sunrise or sunset for the best light and colours</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Parrot Rock</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A short beach walk leads to this rock outcrop offering a panoramic view of the entire Mirissa bay. One of the most celebrated viewpoints on the south coast.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Around dawn and sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 7 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Parrot Rock tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block">
+              <strong>Drop-off options:</strong>
+              <div class="dropoff-list">
+                <span class="dropoff-tag veg">The Slow (Veg)</span>
+                <span class="dropoff-tag">Hey Mama</span>
+                <span class="dropoff-tag">Zouk Mirissa</span>
+                <span class="dropoff-tag">Lava Mirissa</span>
+                <span class="dropoff-tag">Mirissa Randiya Seafood</span>
+                <span class="dropoff-tag">Coffee &amp; Pub</span>
+              </div>
+            </div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Mirissa%20Bay%20Highlights%20(8,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 8,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="5hr">
+          <div class="pkg-img-frame" title="Bay and Temple Trail 5-Hour Tour — Mirissa">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/homepageImg/image7.jpeg" alt="Parrot Rock and Bandaramulla Temple" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">5 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>14,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Bay &amp; Temple Trail</div>
+            <div class="pkg-tagline">Rock panoramas, a secret cove, and a coastal sanctuary</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 Hours</span>
+              <span class="meta-pill">11 km included</span>
+              <span class="meta-pill">3 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Parrot Rock</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A short beach walk leads to this rocky outcrop offering a full panoramic view of Mirissa bay. One of the most celebrated viewpoints on the south coast.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Around dawn and sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Secret Beach Mirissa</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A more secluded alternative to the main beach &mdash; perfect for families wanting a quieter, more relaxed atmosphere for a couple of hours away from the crowds.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning or evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Bandaramulla Temple</div>
+                  <div class="stop-time">20 – 30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A serene Buddhist sanctuary nestled in the coastal town of Mirissa. A peaceful retreat away from busier tourist areas. Ideal for quiet reflection and a cultural experience.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning or evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 11 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Parrot Rock tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block">
+              <strong>Drop-off options:</strong>
+              <div class="dropoff-list">
+                <span class="dropoff-tag veg">The Slow (Veg)</span>
+                <span class="dropoff-tag">Hey Mama</span>
+                <span class="dropoff-tag">Zouk Mirissa</span>
+                <span class="dropoff-tag">Lava Mirissa</span>
+                <span class="dropoff-tag">Mirissa Randiya Seafood</span>
+                <span class="dropoff-tag">Coffee &amp; Pub</span>
+              </div>
+            </div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Bay%20%26%20Temple%20Trail%20(14,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 14,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="5hr">
+          <div class="pkg-img-frame" title="Cliffs and Coves 5-Hour Tour — Mirissa">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Secret-Beach-Mirissa-00003-1024x683.jpg" alt="Cliffs and Coves Mirissa" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">5 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>14,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Cliffs, Coves &amp; the Bay</div>
+            <div class="pkg-tagline">Hidden beach, clifftop palms, and full bay panoramas</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 Hours</span>
+              <span class="meta-pill">48 km included</span>
+              <span class="meta-pill">3 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Secret Beach Mirissa</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A secluded, tranquil alternative to the main beach &mdash; ideal for a calm seaside atmosphere away from crowds. Perfect for a couple of relaxing hours.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning or evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Coconut Tree Hill</div>
+                  <div class="stop-time">15 – 30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Mirissa's iconic red-cliff promontory with leaning coconut palms and sweeping ocean views. The most photographed spot in town &mdash; perfect for sunset photos.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Sunrise or sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Parrot Rock</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A short beach walk leads to this rock outcrop with a full panoramic view of Mirissa bay. One of the south coast's most celebrated viewpoints.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Around dawn and sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 48 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Parrot Rock tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block">
+              <strong>Drop-off options:</strong>
+              <div class="dropoff-list">
+                <span class="dropoff-tag veg">The Slow (Veg)</span>
+                <span class="dropoff-tag">Hey Mama</span>
+                <span class="dropoff-tag">Zouk Mirissa</span>
+                <span class="dropoff-tag">Lava Mirissa</span>
+                <span class="dropoff-tag">Mirissa Randiya Seafood</span>
+                <span class="dropoff-tag">Coffee &amp; Pub</span>
+              </div>
+            </div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Cliffs,%20Coves%20%26%20the%20Bay%20(14,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 14,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="8hr">
+          <div class="pkg-img-frame" title="Whales, Cliffs and Matara Full Day Tour — Mirissa">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=800&q=80" alt="Whale Watching and Matara Fort" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">8 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>20,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Whales, Cliffs &amp; Matara</div>
+            <div class="pkg-tagline">Blue whales at dawn, clifftop views, and Dutch colonial history</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 Hours</span>
+              <span class="meta-pill">32 km included</span>
+              <span class="meta-pill">5 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Whale Watching Mirissa</div>
+                  <div class="stop-time">3 – 5 hrs &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A bucket-list experience &mdash; the opportunity to see Blue Whales in the open Indian Ocean. One of the best whale watching locations in the world, accessible right from Mirissa harbour.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning departure: 6:30 AM &ndash; 11:30 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; book in advance (not included in package)</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Coconut Tree Hill</div>
+                  <div class="stop-time">15 – 30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Mirissa's iconic red-cliff promontory with leaning palms. The most photographed spot in town for family and solo photos.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Sunrise or sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Secret Beach Mirissa</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Secluded and tranquil alternative to the main beach. Great for families wanting a quieter atmosphere.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning or evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Parrot Rock</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A short beach walk to this rock outcrop for a panoramic view of the entire Mirissa bay.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Around dawn and sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Matara Star Fort &amp; Weherahena Temple</div>
+                  <div class="stop-time">45 mins – 1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A 20-minute drive to Matara for the Dutch Star Fort and the nearby Weherahena Temple &mdash; which features a massive seated Buddha and underground tunnels decorated with vivid murals. A fascinating blend of colonial history and Sri Lankan Buddhist culture.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Between 9:00 AM and 4:00 PM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="whale-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18c0-3 2-5 5-5h8c3 0 5 2 5 5"/><path d="M12 3c2.5 0 4 1.5 4 4s-1.5 4-4 4-4-1.5-4-4 1.5-4 4-4z"/></svg>Whale watching departs early morning &mdash; plan a 6:30 AM pickup for this package</div>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 32 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Whale watching, Parrot Rock + Matara tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block">
+              <strong>Drop-off options:</strong>
+              <div class="dropoff-list">
+                <span class="dropoff-tag veg">The Slow (Veg)</span>
+                <span class="dropoff-tag">Hey Mama</span>
+                <span class="dropoff-tag">Zouk Mirissa</span>
+                <span class="dropoff-tag">Lava Mirissa</span>
+                <span class="dropoff-tag">Mirissa Randiya Seafood</span>
+                <span class="dropoff-tag">Coffee &amp; Pub</span>
+              </div>
+            </div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Whales,%20Cliffs%20%26%20Matara%20(20,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 20,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="8hr">
+          <div class="pkg-img-frame" title="Ocean and Shore Full Day Tour — Mirissa">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/whale.jpg" alt="Ocean and Shore Mirissa" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">8 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>20,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Ocean &amp; Shore &mdash; Full Day</div>
+            <div class="pkg-tagline">Blue whales, clifftop palms, open bay views &amp; a secret cove</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 Hours</span>
+              <span class="meta-pill">24 km included</span>
+              <span class="meta-pill">4 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Whale Watching Mirissa</div>
+                  <div class="stop-time">3 – 5 hrs &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">A bucket-list experience &mdash; Blue Whales in the open Indian Ocean right from Mirissa harbour. One of the world's premier whale watching destinations.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning departure: 6:30 AM &ndash; 11:30 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; book in advance</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Coconut Tree Hill</div>
+                  <div class="stop-time">15 – 30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Mirissa's iconic red-cliff promontory with leaning coconut palms. Most photographed spot in town for solo and group shots.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Sunrise or sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Parrot Rock</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Rock outcrop at the end of a short beach walk with a full panoramic view of Mirissa bay.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Around dawn and sunset</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Secret Beach Mirissa</div>
+                  <div class="stop-time">30 – 45 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Secluded alternative to the main beach &mdash; calm, quiet, and perfect for a relaxed afternoon after the whale watching adventure.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Morning or evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="whale-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18c0-3 2-5 5-5h8c3 0 5 2 5 5"/><path d="M12 3c2.5 0 4 1.5 4 4s-1.5 4-4 4-4-1.5-4-4 1.5-4 4-4z"/></svg>Whale watching departs early morning &mdash; plan a 6:30 AM pickup for this package</div>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 24 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Whale watching + Parrot Rock tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block">
+              <strong>Drop-off options:</strong>
+              <div class="dropoff-list">
+                <span class="dropoff-tag veg">The Slow (Veg)</span>
+                <span class="dropoff-tag">Hey Mama</span>
+                <span class="dropoff-tag">Zouk Mirissa</span>
+                <span class="dropoff-tag">Lava Mirissa</span>
+                <span class="dropoff-tag">Mirissa Randiya Seafood</span>
+                <span class="dropoff-tag">Coffee &amp; Pub</span>
+              </div>
+            </div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Ocean%20%26%20Shore%20%E2%80%94%20Full%20Day%20(20,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 20,000 LKR</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="info-section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Pickup at Your Door</h3>
+        <p>We collect you from your hotel, villa, or station. Extra distance beyond the included km is clearly billed separately.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Timed to Perfection</h3>
+        <p>Coconut Hill at golden hour, whale watching at first light, Parrot Rock at dawn &mdash; every package is sequenced to hit each attraction at its very best.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>No Hidden Fees</h3>
+        <p>All rates are transparent. Extra hours, mileage, attraction tickets, and meals are listed clearly and settled separately on the day.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>All Group Sizes</h3>
+        <p>Tuk tuk tours suit solo travellers, couples, and small families. Every stop on every route is accessible and enjoyable for all ages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-inner">
+      <span class="section-label">Pricing Guide</span>
+      <h2 class="section-title">Transparent Rates</h2>
+      <p class="section-desc">Our packages are designed to offer a seamless and memorable travel experience. Browse the table below for a complete breakdown of package rates and additional services.</p>
+      <table class="price-table">
+        <thead>
+          <tr><th>Package Name</th><th>Duration</th><th>Km Included</th><th>Total Price</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mirissa Bay Highlights</strong></td><td>3 Hours</td><td>7 km</td><td><span class="price-tag">8,000 LKR</span></td></tr>
+          <tr><td><strong>Bay &amp; Temple Trail</strong></td><td>5 Hours</td><td>11 km</td><td><span class="price-tag">14,000 LKR</span></td></tr>
+          <tr><td><strong>Cliffs, Coves &amp; the Bay</strong></td><td>5 Hours</td><td>48 km</td><td><span class="price-tag">14,000 LKR</span></td></tr>
+          <tr><td><strong>Whales, Cliffs &amp; Matara</strong></td><td>8 Hours</td><td>32 km</td><td><span class="price-tag">20,000 LKR</span></td></tr>
+          <tr><td><strong>Ocean &amp; Shore &mdash; Full Day</strong></td><td>8 Hours</td><td>24 km</td><td><span class="price-tag">20,000 LKR</span></td></tr>
+          <tr class="overtime-row"><td colspan="3" style="color:var(--slate)"><strong style="color:var(--teal)">Overtime</strong> &mdash; per hour above package duration</td><td><span class="price-tag price-tag--teal">1,800 LKR/hr</span></td></tr>
+        </tbody>
+      </table>
+      <p class="pricing-note">Base rates cover the included km allowance from your pickup location. Extra mileage, attraction entry tickets, whale watching fees, meals, and water are all charged separately and paid on the day.</p>
+    </div>
+  </section>
+
+  <!-- Footer Component -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Component loader -->
+  <script>
+    async function loadComponent(elementId, filePath) {
+      try {
+        const response = await fetch(filePath);
+        if (!response.ok) throw new Error(`Could not load ${filePath}`);
+        const html = await response.text();
+        document.getElementById(elementId).innerHTML = html;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    async function initializeComponents() {
+      await Promise.all([
+        loadComponent('header-placeholder', '/components/header.html'),
+        loadComponent('footer-placeholder', '/components/footer.html')
+      ]);
+      const script = document.createElement('script');
+      script.src = '/components/header-footer.js';
+      document.body.appendChild(script);
+    }
+    initializeComponents();
+  </script>
+
+  <!-- Page scripts -->
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.pkg-card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const group = tab.dataset.group;
+        cards.forEach(card => {
+          if (group === 'all' || card.dataset.group === group) {
+            card.style.display = 'flex';
+            void card.offsetWidth;
+            card.style.animationName = 'none';
+            requestAnimationFrame(() => { card.style.animationName = 'fadeUp'; });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function toggleDetail(li) {
+      const detail = li.querySelector('.stop-detail');
+      if (!detail) return;
+      const isOpen = detail.classList.contains('open');
+      li.closest('.stops-list').querySelectorAll('.stop-detail').forEach(d => d.classList.remove('open'));
+      if (!isOpen) detail.classList.add('open');
+    }
+  </script>
+
+<script src="/custom/travel-sri-lanka.js" defer></script></body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinco Tuk Tuk Tours | Discover Trincomalee, Sri Lanka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/components/style.css">
+  
+  <link rel="stylesheet" href="/tuk-packages/trincomalee/style.css">
+<link rel="stylesheet" href="/custom/travel-sri-lanka.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-theme.css"/><link rel="stylesheet" href="/custom/travel-sri-lanka-refresh.css"/></head>
+<body>
+
+  <div id="header-placeholder"></div> 
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Trincomalee, Sri Lanka &nbsp;&bull;&nbsp; Tuk Tuk Tours</div>
+      <h1 class="hero-title">Discover<br><span>Trincomalee</span></h1>
+      <p class="hero-sub">Ancient temples, colonial forts, healing hot springs, and the finest harbour beach in the Indian Ocean — explored by tuk tuk, your way.</p>
+      <div class="hero-ctas">
+        <a href="#packages" class="btn-primary">View All Packages</a>
+        <a href="#pricing" class="btn-outline">Pricing Guide</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label">Tour Packages</div></div>
+        <div class="stat"><div class="stat-num">3&ndash;8</div><div class="stat-label">Hour Options</div></div>
+        <div class="stat"><div class="stat-num">Tuk</div><div class="stat-label">Tuk Vehicle</div></div>
+        <div class="stat"><div class="stat-num">LKR</div><div class="stat-label">Local Rates</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-dot"></div>scroll</div>
+  </header>
+
+  <div class="vehicle-strip">
+    <span>Vehicle: <strong>Tuk Tuk (3-Wheeler)</strong></span>
+    <div class="v-dot"></div>
+    <span>Pickup: <strong>Hotel / Villa / Station</strong></span>
+    <!-- <div class="v-dot"></div>
+    <span>Rate: <strong>2,000 LKR / Hour</strong></span> -->
+    <div class="v-dot"></div>
+    <span>Overtime: <strong>1,800 LKR / Hr</strong></span>
+  </div>
+
+  <section class="section" id="packages">
+    <div class="section-inner">
+      <span class="section-label">Our Packages</span>
+      <h2 class="section-title">Choose Your Trincomalee Experience</h2>
+      <p class="section-desc">From the sacred cliffs of Koneswaram to the crystal waters of Marble Beach &mdash; every route is crafted around Trinco's finest.</p>
+      <br><br>
+      <div class="tabs-wrap">
+        <div class="tabs" id="pkgTabs">
+          <button class="tab active" data-group="all">All Packages</button>
+          <button class="tab" data-group="3hr">3-Hour</button>
+          <button class="tab" data-group="5hr">5-Hour</button>
+          <button class="tab" data-group="8hr">8-Hour</button>
+        </div>
+      </div>
+      <div class="notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>All packages include pickup from your preferred hotel, villa, or station. Extra mileage above the included km and overtime are charged separately. Tap any stop name to reveal visit tips and ticket details.</span>
+      </div>
+      <div class="pkg-grid" id="pkgGrid">
+
+        <div class="pkg-card" data-group="3hr">
+          <div class="pkg-img-frame" title="Harbour Classics 3-Hour Tour — Trincomalee">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Harbour Classics.jpg" alt="Harbour Classics 3-Hour Tour" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">3 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>8,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Harbour Classics</div>
+            <div class="pkg-tagline">Temple cliffs, colonial forts &amp; the city's maritime soul</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 Hours</span>
+              <span class="meta-pill">10 km included</span>
+              <span class="meta-pill">3 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Thirukoneswaram Kovil</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">One of the Paadal Petra Sthalams and a key Ramayana trail site...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM or 4:00 PM &mdash; daily Pooja ceremonies</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Fort Frederick</div>
+                  <div class="stop-time">30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">17th-century fort built from the debris of the original Temple...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon when deer are most active</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Maritime &amp; Naval History Museum</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Beautifully restored Dutch Commissioner's residence...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">1:45 PM &mdash; cool indoor galleries during afternoon heat</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 10 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Museum tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block"><strong>Drop-off:</strong> Customer preferred location (Hotel / Villa / Station)</div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Harbour%20Classics%20(8,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 8,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="5hr">
+          <div class="pkg-img-frame" title="Ramayana and Harbour Trail 5-Hour Tour — Trincomalee">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Ramayana & Harbour Trail.jpg" alt="Ramayana and Harbour Trail" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">5 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>14,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Ramayana &amp; Harbour Trail</div>
+            <div class="pkg-tagline">Sacred springs, cliff temples &amp; a seaside colonial stroll</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 Hours</span>
+              <span class="meta-pill">25 km included</span>
+              <span class="meta-pill">5 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Kanniya Hot Springs</div>
+                  <div class="stop-time">45 mins &ndash; 1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Seven rectangular stone wells each with a slightly different water temperature...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Thirukoneswaram Kovil</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Cliff-perched Ramayana trail temple where Ravana worshipped Lord Shiva.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM or 4:00 PM &mdash; daily Pooja ceremonies</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Fort Frederick</div>
+                  <div class="stop-time">30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">17th-century colonial fort with tame spotted deer roaming under ancient banyan trees.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon for active deer</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Maritime &amp; Naval History Museum</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Restored Dutch Commissioner's residence covering Trinco's role in the British Raj...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">1:45 PM &mdash; cool indoor galleries</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Dutch Bay</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Picturesque crescent-shaped beach in Trinco town with calm waters and colourful fishing boats.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">11:15 AM &mdash; sea breeze before lunch</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 25 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Hot springs + museum tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block"><strong>Drop-off:</strong> Customer preferred location (Hotel / Villa / Station)</div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Ramayana%20%26%20Harbour%20Trail%20(14,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 14,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="5hr">
+          <div class="pkg-img-frame" title="Coastal Heritage and Marble Beach 5-Hour Tour — Trincomalee">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Coastal Heritage & Marble Beach.jpg" alt="Coastal Heritage and Marble Beach" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">5 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>14,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Coastal Heritage &amp; Marble Beach</div>
+            <div class="pkg-tagline">Hot springs at dawn, colonial history, and the island's finest beach</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 Hours</span>
+              <span class="meta-pill">54 km included</span>
+              <span class="meta-pill">4 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Kanniya Hot Springs</div>
+                  <div class="stop-time">45 mins &ndash; 1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Seven stone wells at different temperatures created by King Ravana.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Fort Frederick</div>
+                  <div class="stop-time">30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">17th-century colonial fort with tame spotted deer roaming under ancient banyan trees.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Maritime &amp; Naval History Museum</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Restored Dutch Commissioner's residence covering Trinco's strategic harbour...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">1:45 PM &mdash; cool indoor galleries</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Marble Beach</div>
+                  <div class="stop-time">1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Managed by the Sri Lanka Air Force and widely considered the most beautiful and secure beach on the island.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Evening &mdash; golden hour light over the water</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 54 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Hot springs, museum + beach tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block"><strong>Drop-off:</strong> Customer preferred location (Hotel / Villa / Station)</div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Coastal%20Heritage%20%26%20Marble%20Beach%20(14,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 14,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="8hr">
+          <div class="pkg-img-frame" title="Temples, Cliffs and Marble Beach Full Day Tour — Trincomalee">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Temples, Cliffs & Marble Beach.jpg" alt="Temples, Cliffs and Marble Beach" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">8 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>20,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Temples, Cliffs &amp; Marble Beach</div>
+            <div class="pkg-tagline">The complete Trinco full-day &mdash; from dawn springs to golden sands</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 Hours</span>
+              <span class="meta-pill">68 km included</span>
+              <span class="meta-pill">6 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Kanniya Hot Springs</div>
+                  <div class="stop-time">45 mins &ndash; 1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Seven Ravana-era stone wells with healing sulfur-rich water.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Fort Frederick</div>
+                  <div class="stop-time">30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">17th-century multi-colonial fort with tame spotted deer and ancient banyan trees.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Lovers' Leap &amp; Koneswaram Cliffs</div>
+                  <div class="stop-time">1 hr &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">The most dramatic cliffside view in Sri Lanka &mdash; a sheer drop straight into turquoise ocean waters.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Maritime &amp; Naval History Museum</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Dutch Commissioner's restored colonial residence.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">1:45 PM &mdash; cool indoor galleries</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Chapel Rock &amp; Lighthouse (Chapel Hill)</div>
+                  <div class="stop-time">1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Scenic viewpoint within the naval dockyard with a panoramic view of the inner harbour.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Afternoon for the best light on the lighthouse</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Marble Beach</div>
+                  <div class="stop-time">1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Sri Lanka Air Force-managed beach. Crystal-clear water that reflects sunlight like polished marble.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Evening &mdash; golden hour</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="gem-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Gem &amp; Jewellery stop: New City Jewellers</div>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 68 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Hot springs, museum, chapel + beach tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block"><strong>Drop-off:</strong> Customer preferred location (Hotel / Villa / Station)</div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Temples,%20Cliffs%20%26%20Marble%20Beach%20(20,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 20,000 LKR</a>
+          </div>
+        </div>
+
+        <div class="pkg-card" data-group="8hr">
+          <div class="pkg-img-frame" title="Sacred Trinco Full Day Tour — Kovils, Temples and Marble Beach">
+            <img src="https://dxk1acp76n912.cloudfront.net/images/Sacred Trinco — Full Day.jpg" alt="Sacred Trinco Full Day Tour" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <div class="pkg-badge">8 Hours</div>
+            <div class="pkg-price-badge"><small>from</small>20,000 LKR</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-name">Sacred Trinco &mdash; Full Day</div>
+            <div class="pkg-tagline">Ramayana springs, twin kovils, naval history &amp; Marble Beach</div>
+            <div class="pkg-meta">
+              <span class="meta-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 Hours</span>
+              <span class="meta-pill">62 km included</span>
+              <span class="meta-pill">6 Stops</span>
+            </div>
+            <p class="stops-label">Itinerary &mdash; tap a stop for details</p>
+            <ul class="stops-list">
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Kanniya Hot Springs</div>
+                  <div class="stop-time">45 mins &ndash; 1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Ramayana-era seven-well hot springs created by King Ravana.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Fort Frederick</div>
+                  <div class="stop-time">30 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">17th-century multi-colonial fort with tame spotted deer and ancient banyan trees.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Early morning or late afternoon</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Thirukoneswaram Kovil</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">One of the Paadal Petra Sthalams &mdash; a key Ramayana pilgrimage site where Ravana worshipped Shiva.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM or 4:00 PM &mdash; daily Pooja ceremonies</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Shri Badrakali Amman Hindu Kovil</div>
+                  <div class="stop-time">45 mins &nbsp;|&nbsp; No ticket required</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Colourful and vibrant temple in Trinco town dedicated to goddess Kali.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">7:00 AM or 4:00 PM &mdash; daily Pooja ceremonies</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Not required &mdash; open activity</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Maritime &amp; Naval History Museum</div>
+                  <div class="stop-time">1 hr 15 mins &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Restored Dutch Commissioner's residence. Trinco's role in the British Raj...</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">1:45 PM &mdash; cool indoor galleries</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+              <li onclick="toggleDetail(this)">
+                <div class="stop-dot"></div>
+                <div class="stop-info">
+                  <div class="stop-name">Marble Beach</div>
+                  <div class="stop-time">1 hr &nbsp;|&nbsp; Ticket required (not included)</div>
+                  <div class="stop-detail"><div class="stop-detail-inner">
+                    <div class="detail-row"><span class="detail-key">About:</span><span class="detail-val">Sri Lanka Air Force-managed, one of the most beautiful and secure beaches on the island.</span></div>
+                    <div class="detail-row"><span class="detail-key">Best Time:</span><span class="detail-val">Evening</span></div>
+                    <div class="detail-row"><span class="detail-key">Tickets:</span><span class="detail-val">Required &mdash; purchase on site</span></div>
+                  </div></div>
+                </div>
+              </li>
+            </ul>
+            <div class="gem-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Gem &amp; Jewellery stop: New City Jewellers</div>
+            <div class="extras-block"><strong>Extra costs:</strong> Mileage above 62 km charged separately &bull; Overtime 1,800 LKR/hr &bull; Hot springs, museum + beach tickets not included &bull; Meals and water not included</div>
+            <div class="dropoff-block"><strong>Drop-off:</strong> Customer preferred location (Hotel / Villa / Station)</div>
+          </div>
+          <div class="pkg-footer">
+            <a href="https://wa.me/94756408087?text=Hi!%20I%20would%20like%20to%20book%20the%20*Sacred%20Trinco%20%E2%80%94%20Full%20Day%20(20,000%20LKR)*%20tuk-tour%20package." target="_blank" class="book-btn">Book Now &mdash; from 20,000 LKR</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8642C" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Pickup at Your Door</h3>
+        <p>We collect you from your hotel, villa, or station. Extra distance beyond the included km is clearly billed separately.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8642C" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Timed to Perfection</h3>
+        <p>Pooja ceremonies at 7 AM and 4 PM, deer at dawn, museums during afternoon heat, beach at golden hour &mdash; every package is sequenced to catch each stop at its best.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8642C" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>No Hidden Fees</h3>
+        <p>Package prices are transparent. Extra hours (1,800 LKR), mileage, attraction tickets, and meals are all listed clearly and settled separately on the day.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8642C" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>All Group Sizes</h3>
+        <p>Tuk tuk tours suit solo travellers, couples, and small families. Every stop on every route is accessible and enjoyable for all ages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-inner">
+    <span class="section-label">Pricing Guide</span>
+    <h2 class="section-title">Transparent Rates</h2>
+    <p class="section-desc">Our packages are designed to offer a seamless and memorable travel experience. Browse the table below for a complete breakdown of package rates and additional services.</p>
+    
+    <div class="table-responsive">
+        <table class="price-table">
+        <thead>
+            <tr><th>Package Name</th><th>Duration</th><th>Km Included</th><th>Total Price</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Harbour Classics</strong></td><td>3 Hours</td><td>10 km</td><td><span class="price-tag">8,000 LKR</span></td></tr>
+            <tr><td><strong>Ramayana &amp; Harbour Trail</strong></td><td>5 Hours</td><td>25 km</td><td><span class="price-tag">14,000 LKR</span></td></tr>
+            <tr><td><strong>Coastal Heritage &amp; Marble Beach</strong></td><td>5 Hours</td><td>54 km</td><td><span class="price-tag">14,000 LKR</span></td></tr>
+            <tr><td><strong>Temples, Cliffs &amp; Marble Beach</strong></td><td>8 Hours</td><td>68 km</td><td><span class="price-tag">20,000 LKR</span></td></tr>
+            <tr><td><strong>Sacred Trinco &mdash; Full Day</strong></td><td>8 Hours</td><td>62 km</td><td><span class="price-tag">20,000 LKR</span></td></tr>
+            <tr style="background:rgba(11,79,108,0.03)"><td colspan="3" style="color:var(--slate)"><strong style="color:var(--ocean)">Overtime</strong> &mdash; per hour above package duration</td><td><span class="price-tag" style="background:var(--ocean)">1,800 LKR/hr</span></td></tr>
+        </tbody>
+        </table>
+    </div>
+    <p style="font-size:0.79rem;color:var(--slate);margin-top:16px;line-height:1.7">Base rates cover the included km allowance. Extra mileage, attraction entry tickets, beach access fees, gem shop visits, meals, and water are all charged separately and paid on the day.</p>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.pkg-card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const group = tab.dataset.group;
+        cards.forEach(card => {
+          if (group === 'all' || card.dataset.group === group) {
+            card.style.display = 'flex';
+            void card.offsetWidth;
+            card.style.animationName = 'none';
+            requestAnimationFrame(() => { card.style.animationName = 'fadeUp'; });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function toggleDetail(li) {
+      const detail = li.querySelector('.stop-detail');
+      if (!detail) return;
+      const isOpen = detail.classList.contains('open');
+      li.closest('.stops-list').querySelectorAll('.stop-detail').forEach(d => d.classList.remove('open'));
+      if (!isOpen) detail.classList.add('open');
+    }
+  </script>
+
+  <script>
+    async function loadComponent(elementId, filePath) {
+      try {
+        const response = await fetch(filePath);
+        if (!response.ok) throw new Error(`Could not load ${filePath}`);
+        const html = await response.text();
+        document.getElementById(elementId).innerHTML = html;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    
+    async function initializeComponents() {
+      await Promise.all([
+        loadComponent('header-placeholder', '/components/header.html'),
+        loadComponent('footer-placeholder', '/components/footer.html')
+      ]);
+      const script = document.createElement('script');
+      script.src = '/components/header-footer.js';
+      document.body.appendChild(script);
+    }
+    
+    initializeComponents();
+  </script>
+<script src="/custom/travel-sri-lanka.js" defer></script></body>
+</html>

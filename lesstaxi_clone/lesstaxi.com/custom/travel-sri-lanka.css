@@ -1,0 +1,25 @@
+a[href="/Loris-watching"],
+a[href="/Loris-watching/"],
+a[href="/tuk-packages"],
+a[href^="/tuk-packages/"],
+a[href="/ramayana-trail-sri-lanka"],
+a[href^="/ramayana-trail-sri-lanka/"],
+a[href="/best-safari-deals-in-sri-lanka"],
+a[href="/best-activities-in-sri-lanka"],
+a[href^="/travel-deals-in/"],
+a[href="/drivers-in-sri-lanka"],
+a[href^="/drivers-in-sri-lanka/"] {
+  display: none !important;
+}
+
+a[href="/cust_loginPage"],
+a[href^="/cust_loginPage"],
+a[href*="cust_loginPage"] {
+  display: none !important;
+}
+
+
+/* City shortcuts bar (Negombo, Colombo, Bentota, …) */
+header .bg-\[\#012c60\]\/\[0\.75\] {
+  display: none !important;
+}

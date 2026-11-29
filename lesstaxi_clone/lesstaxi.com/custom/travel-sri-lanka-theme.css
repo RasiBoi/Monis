@@ -1,0 +1,95 @@
+/* Travel Sri Lanka — green & white theme overlay */
+:root {
+  --tsl-green: #15803d;
+  --tsl-green-dark: #14532d;
+  --tsl-green-mid: #166534;
+  --tsl-green-light: #22c55e;
+  --tsl-green-soft: #dcfce7;
+  --tsl-white: #ffffff;
+}
+
+body {
+  background-color: var(--tsl-white);
+}
+
+/* Header & nav bars */
+header > div > div,
+header .bg-\[\#012c60\]\/\[0\.88\],
+header .bg-\[\#012c60\]\/\[0\.82\],
+header .bg-\[\#012c60\]\/\[0\.75\] {
+  background-color: rgba(20, 83, 45, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+header a:hover {
+  color: #bbf7d0 !important;
+}
+
+header a[class*="e2ae3f"],
+header button[class*="e2ae3f"] {
+  color: #dcfce7 !important;
+  border-color: rgba(187, 247, 208, 0.45) !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Hero */
+.bg-\[\#075f78\] {
+  background-color: #166534 !important;
+}
+
+/* Footer / availability drawer */
+.bg-\[\#011c3a\],
+[style*="background-color: #012c60"],
+[style*="background-color:#012c60"] {
+  background-color: var(--tsl-green-dark) !important;
+}
+
+/* Primary buttons — green on white */
+[class*="from-[#e2ae3f]"],
+.bg-\[\#e2ae3f\],
+.bg-\[\#ff6b35\] {
+  background: linear-gradient(to right, #22c55e, #4ade80) !important;
+  border-color: #86efac !important;
+  color: #14532d !important;
+}
+
+.text-\[\#012c60\],
+.text-\[\#07386f\] {
+  color: var(--tsl-green-dark) !important;
+}
+
+.text-\[\#ff6b35\],
+.text-\[\#e2ae3f\],
+.text-\[\#C9A24B\] {
+  color: var(--tsl-green) !important;
+}
+
+.group:hover .group-hover\:text-\[\#ff6b35\],
+.group:hover .group-hover\:text-\[\#e2ae3f\] {
+  color: var(--tsl-green-light) !important;
+}
+
+.border-\[\#e2ae3f\],
+.border-\[\#ff6b35\] {
+  border-color: var(--tsl-green-light) !important;
+}
+
+.bg-\[\#012c60\],
+.bg-\[\#07386f\] {
+  background-color: var(--tsl-green) !important;
+}
+
+.hover\:bg-\[\#052b56\]:hover,
+.hover\:bg-\[\#07386f\]:hover {
+  background-color: var(--tsl-green-dark) !important;
+}
+
+.shadow-\[0_20px_40px_-15px_rgba\(1\,44\,96\,0\.2\)\] {
+  box-shadow: 0 20px 40px -15px rgba(21, 128, 61, 0.22) !important;
+}
+
+/* Selection / focus rings */
+.focus\:ring-\[\#07386f\]:focus,
+.focus\:ring-\[\#012c60\]:focus {
+  --tw-ring-color: #22c55e !important;
+}
